@@ -9,6 +9,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.ucp2pam_0178.TernakApplication
 import com.example.ucp2pam_0178.ui.viewmodel.AuthViewModel
+import com.example.ucp2pam_0178.ui.viewmodel.HewanViewModel
 
 // ===== BAGIAN: Pabrik ViewModel =====
 object ViewModelFactory {
@@ -19,7 +20,10 @@ object ViewModelFactory {
             AuthViewModel(ternakApplication().container.authRepository)
         }
 
-        // HewanViewModel ditambahkan di Tahap 12
+        // [READ] [CREATE] [UPDATE] [DELETE] [SEARCH] Cara membuat HewanViewModel
+        initializer {
+            HewanViewModel(ternakApplication().container.hewanRepository)
+        }
     }
 }
 
