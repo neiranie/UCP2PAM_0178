@@ -1,15 +1,25 @@
+# FILE: .gitignore
+# FUNGSI: Daftar file dan folder yang TIDAK boleh ikut ter-upload ke GitHub.
+
+# ===== BAGIAN: Pengaturan Android Studio =====
+# Folder .idea berisi pengaturan pribadi Android Studio di laptop
+.idea/
 *.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
+
+# ===== BAGIAN: Hasil build dan cache Gradle =====
+.gradle/
 /build
+/app/build
 /captures
 .externalNativeBuild
 .cxx
+
+# ===== BAGIAN: File lokal laptop =====
+# local.properties berisi lokasi Android SDK di laptop
 local.properties
+.DS_Store
+
+# ===== BAGIAN: File keamanan =====
+# Kunci tanda tangan aplikasi, jangan sampai ter-upload
+*.jks
+*.keystore
