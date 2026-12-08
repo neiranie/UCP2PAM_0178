@@ -3,13 +3,9 @@
 
 package com.example.ucp2pam_0178.ui.navigation
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -20,6 +16,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.ucp2pam_0178.ui.ViewModelFactory
+import com.example.ucp2pam_0178.ui.screen.DetailScreen
+import com.example.ucp2pam_0178.ui.screen.FormScreen
+import com.example.ucp2pam_0178.ui.screen.HomeScreen
+import com.example.ucp2pam_0178.ui.screen.LoginScreen
+import com.example.ucp2pam_0178.ui.screen.RegisterScreen
+import com.example.ucp2pam_0178.ui.screen.SplashScreen
 import com.example.ucp2pam_0178.ui.viewmodel.AuthViewModel
 import com.example.ucp2pam_0178.ui.viewmodel.HewanViewModel
 
@@ -66,10 +68,11 @@ fun NavGraph(
 
         // [AUTH] Splash: cek token
         composable(Routes.SPLASH) {
-            // Tahap 18: diganti SplashScreen(...)
-            // ke Home: bukaDanHapusRiwayat(Routes.HOME)
-            // ke Login: bukaDanHapusRiwayat(Routes.login())
-            HalamanSementara("Splash")
+            SplashScreen(
+                authViewModel = authViewModel,
+                keHome = { bukaDanHapusRiwayat(Routes.HOME) },
+                keLogin = { bukaDanHapusRiwayat(Routes.login()) }
+            )
         }
 
         // [AUTH] Login (bisa membawa tanda sesi habis)
@@ -84,26 +87,33 @@ fun NavGraph(
         ) { backStackEntry ->
             val datangKarenaSesiHabis =
                 backStackEntry.arguments?.getBoolean(Routes.ARG_SESI_HABIS) ?: false
-            // Tahap 18: diganti LoginScreen(...)
-            // ke Register: navController.navigate(Routes.REGISTER)
-            // ke Home: bukaDanHapusRiwayat(Routes.HOME)
-            HalamanSementara("Login (sesi habis: $datangKarenaSesiHabis)")
+            LoginScreen(
+                authViewModel = authViewModel,
+                datangKarenaSesiHabis = datangKarenaSesiHabis,
+                keRegister = { navController.navigate(Routes.REGISTER) { launchSingleTop = true } },
+                keHome = { bukaDanHapusRiwayat(Routes.HOME) } // Back di Home tidak ke Login
+            )
         }
 
         // [AUTH] Register
         composable(Routes.REGISTER) {
-            // Tahap 18: diganti RegisterScreen(...)
-            // kembali ke Login: navController.popBackStack()
-            HalamanSementara("Register")
+            RegisterScreen(
+                authViewModel = authViewModel,
+                // Ke Login yang bersih (tanpa pesan sesi habis lama)
+                keLogin = { bukaDanHapusRiwayat(Routes.login()) }
+            )
         }
 
         // [READ] [SEARCH] Home: daftar hewan
         composable(Routes.HOME) {
-            // Tahap 18: diganti HomeScreen(...)
-            // ke Detail: navController.navigate(Routes.detail(id))
-            // ke Form tambah: navController.navigate(Routes.formTambah())
-            // logout: authViewModel.logout { keLogin(sesiHabis = false) }
-            HalamanSementara("Home")
+            HomeScreen(
+                hewanViewModel = hewanViewModel,
+                authViewModel = authViewModel,
+                keDetail = { id -> navController.navigate(Routes.detail(id)) { launchSingleTop = true } },
+                keTambah = { navController.navigate(Routes.formTambah()) { launchSingleTop = true } },
+                // [AUTH] Logout: hapus token, lalu ke Login
+                onLogout = { authViewModel.logout { keLogin(sesiHabis = false) } }
+            )
         }
 
         // [READ] [DELETE] Detail satu hewan (wajib id)
@@ -112,10 +122,12 @@ fun NavGraph(
             arguments = listOf(navArgument(Routes.ARG_ID) { type = NavType.IntType })
         ) { backStackEntry ->
             val id = backStackEntry.arguments?.getInt(Routes.ARG_ID) ?: -1
-            // Tahap 18: diganti DetailScreen(...)
-            // ke Form edit: navController.navigate(Routes.formEdit(id))
-            // kembali: navController.popBackStack()
-            HalamanSementara("Detail id=$id")
+            DetailScreen(
+                hewanViewModel = hewanViewModel,
+                id = id,
+                keEdit = { idHewan -> navController.navigate(Routes.formEdit(idHewan)) { launchSingleTop = true } },
+                kembali = { navController.popBackStack() }
+            )
         }
 
         // [CREATE] [UPDATE] Form tambah/edit (id pilihan, -1 = tambah)
@@ -129,19 +141,11 @@ fun NavGraph(
             )
         ) { backStackEntry ->
             val idMentah = backStackEntry.arguments?.getInt(Routes.ARG_ID) ?: -1
-            val idEdit: Int? = idMentah.takeIf { it > 0 } // null = mode tambah
-            // Tahap 18: diganti FormScreen(...)
-            // kembali: navController.popBackStack()
-            HalamanSementara(if (idEdit == null) "Form tambah" else "Form edit id=$idEdit")
+            FormScreen(
+                hewanViewModel = hewanViewModel,
+                idEdit = idMentah.takeIf { it > 0 }, // null = mode tambah
+                kembali = { navController.popBackStack() }
+            )
         }
-    }
-}
-
-// ===== BAGIAN: Pengganti sementara =====
-// Dihapus di Tahap 18 setelah semua halaman asli selesai dibuat
-@Composable
-private fun HalamanSementara(nama: String) {
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text(text = "Halaman $nama")
     }
 }
