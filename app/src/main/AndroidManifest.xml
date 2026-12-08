@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- FILE: app/src/main/AndroidManifest.xml -->
-<!-- FUNGSI: Identitas aplikasi: izin, nama aplikasi, dan halaman pertama yang dibuka. -->
+<!-- FUNGSI: Identitas aplikasi: izin, kelas Application, nama aplikasi, dan halaman pertama yang dibuka. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
@@ -9,8 +9,10 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <!-- ===== BAGIAN: Aplikasi ===== -->
+    <!-- android:name: pakai TernakApplication agar AppContainer menyala saat aplikasi dibuka -->
     <!-- usesCleartextTraffic="true": izinkan http (tanpa s) karena backend lokal belum https -->
     <application
+        android:name=".TernakApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
