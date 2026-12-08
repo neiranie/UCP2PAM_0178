@@ -17,7 +17,10 @@ android {
     defaultConfig {
         applicationId = "com.example.ucp2pam_0178"
         minSdk = 24
-        targetSdk = 37 // Jangan dinaikkan ke 38: usesCleartextTraffic akan diabaikan
+        // [ERROR] Tetap 36: aplikasi yang menargetkan Android 17 (API 37) diblokir
+        // mengakses jaringan lokal (termasuk 10.0.2.2) tanpa izin ACCESS_LOCAL_NETWORK,
+        // sehingga permintaan ke backend selalu timeout
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
