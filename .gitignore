@@ -1,0 +1,15 @@
+# FILE: .gitignore
+# FUNGSI: Daftar file yang TIDAK boleh ikut ter-upload ke GitHub, terutama password database.
+
+# ===== BAGIAN: Library =====
+# node_modules sangat besar dan bisa dibuat ulang dengan "npm install"
+node_modules/
+
+# ===== BAGIAN: File rahasia =====
+# .env berisi password database dan JWT_SECRET, jangan sampai ter-upload
+.env
+.env*.local
+
+# ===== BAGIAN: File sampah =====
+.vercel
+npm-debug.log*
