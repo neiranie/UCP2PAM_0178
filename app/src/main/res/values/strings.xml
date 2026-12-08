@@ -1,3 +1,6 @@
+<!-- FILE: app/src/main/res/values/strings.xml -->
+<!-- FUNGSI: Tempat menyimpan teks aplikasi, termasuk nama aplikasi yang tampil di HP. -->
 <resources>
-    <string name="app_name">UCP2PAM_0178</string>
+    <!-- ===== BAGIAN: Nama aplikasi ===== -->
+    <string name="app_name">TernakKU</string>
 </resources>

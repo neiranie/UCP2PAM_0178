@@ -1,7 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- FILE: app/src/main/AndroidManifest.xml -->
+<!-- FUNGSI: Identitas aplikasi: izin, nama aplikasi, dan halaman pertama yang dibuka. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- ===== BAGIAN: Izin ===== -->
+    <!-- Izin agar aplikasi boleh memakai internet untuk menghubungi backend -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- ===== BAGIAN: Aplikasi ===== -->
+    <!-- usesCleartextTraffic="true": izinkan http (tanpa s) karena backend lokal belum https -->
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -10,7 +18,8 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.UCP2PAM_0178">
+        android:theme="@style/Theme.UCP2PAM_0178"
+        android:usesCleartextTraffic="true">
         <activity
             android:name=".MainActivity"
             android:exported="true"
